@@ -8,198 +8,120 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
-  <meta name="theme-color" content="#C2541F" />
-  <link rel="stylesheet" href="styles.css?v=20261210" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="stylesheet" href="styles.css?v=20261210b" />
 </head>
-<body>
+<body class="home">
 
   <header class="site-header">
     <div class="container header-inner">
       <a href="#" class="logo">arunika</a>
-      <nav class="header-nav" aria-label="Bagian halaman">
-        <a href="#huruf">Huruf</a>
-        <a href="#angka">Angka</a>
-        <a href="#catalog">Koleksi</a>
-      </nav>
-      <a href="#cta" class="btn btn-primary">Dapatkan Aplikasi</a>
+      <a href="#cta" class="btn btn-primary btn-sm">Unduh</a>
     </div>
   </header>
 
   <main>
-    <!-- HERO: a working tracing pad, the same exercise as in the app -->
-    <section class="hero hero-belajar">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <span class="new-tag">Baru di Arunika</span>
-          <h1>Belajar huruf dan angka, pakai jari sendiri.</h1>
-          <p class="lede">
-            Si kecil mendengar bunyi huruf, menebalkan garisnya mengikuti angka dan panah,
-            lalu berhitung benda-benda lucu. Arunika memberi tahu dengan lembut kalau garisnya
-            keluar jalur, jadi anak belajar menulis dengan benar sejak awal.
-          </p>
-          <div class="hero-actions">
-            <a href="#cta" class="btn btn-primary btn-lg">Mulai belajar gratis</a>
-            <a href="#huruf" class="btn btn-ghost btn-lg">Lihat cara kerjanya</a>
-          </div>
-        </div>
+    <!-- HERO: one line, one button, and the tracing pad to try -->
+    <section class="h-hero">
+      <div class="container">
+        <p class="h-kicker">Baru di Arunika</p>
+        <h1 class="h-display">Huruf dan angka,<br />di ujung jari.</h1>
+        <p class="h-sub">Si kecil belajar menulis dengan menebalkan huruf, langsung di layar.</p>
+        <a href="#cta" class="btn btn-primary btn-lg">Coba gratis</a>
 
-        <div class="hero-visual">
-          <figure class="trace-pad" id="trace-pad">
-            <div class="trace-pad-head">
-              <div>
-                <p class="trace-title" id="trace-title">Tebalkan huruf A</p>
-                <p class="trace-hint">Ikuti angka dan panah</p>
-              </div>
-              <button type="button" class="chip-btn" id="trace-listen" hidden>Dengar bunyi</button>
-            </div>
-            <div class="trace-paper">
-              <svg id="trace-svg" viewBox="0 0 300 300" role="img"
-                   aria-labelledby="trace-title trace-feedback">
-                <g id="trace-guide"></g>
-                <g id="trace-done"></g>
-                <path id="trace-ink" d="" />
-                <g id="trace-marks"></g>
-              </svg>
-            </div>
+        <figure class="trace-pad" id="trace-pad">
+          <div class="trace-paper">
+            <svg id="trace-svg" viewBox="0 0 300 300" role="img"
+                 aria-labelledby="trace-title trace-feedback">
+              <g id="trace-guide"></g>
+              <g id="trace-done"></g>
+              <path id="trace-ink" d="" />
+              <g id="trace-marks"></g>
+            </svg>
+          </div>
+          <figcaption>
+            <p class="trace-title" id="trace-title">Tebalkan huruf A</p>
             <p class="trace-feedback" id="trace-feedback" aria-live="polite">Mulai dari titik nomor 1.</p>
             <div class="trace-actions">
-              <button type="button" class="chip-btn" id="trace-example">Lihat contoh</button>
-              <button type="button" class="chip-btn" id="trace-reset">Ulangi</button>
-              <button type="button" class="chip-btn chip-btn-primary" id="trace-next">Huruf berikutnya</button>
+              <button type="button" class="text-btn" id="trace-example">Lihat contoh</button>
+              <button type="button" class="text-btn" id="trace-reset">Ulangi</button>
+              <button type="button" class="text-btn" id="trace-listen" hidden>Dengar bunyi</button>
+              <button type="button" class="text-btn text-btn-strong" id="trace-next">Huruf berikutnya</button>
             </div>
-          </figure>
-        </div>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- HURUF -->
-    <section class="section belajar-section" id="huruf">
+    <!-- HOW: three words, three glyphs -->
+    <section class="h-section">
       <div class="container">
-        <div class="belajar-head">
-          <h2>Belajar Huruf</h2>
-          <p class="lede">Kenal huruf A sampai Z, satu per satu, dengan urutan yang sama seperti di sekolah.</p>
+        <h2 class="h-title">Dengar. Tebalkan. Hitung.</h2>
+        <div class="h-trio">
+          <div class="h-trio-item">
+            <span class="h-glyph" aria-hidden="true">Aa</span>
+            <h3>Dengar bunyinya</h3>
+            <p>Huruf A sampai Z, masing-masing dengan suaranya.</p>
+          </div>
+          <div class="h-trio-item">
+            <span class="h-glyph h-glyph-outline" aria-hidden="true">B</span>
+            <h3>Tebalkan garisnya</h3>
+            <p>Ikuti angka dan panah. Kalau keluar jalur, Arunika memberi tahu dengan lembut.</p>
+          </div>
+          <div class="h-trio-item">
+            <span class="h-glyph" aria-hidden="true">3</span>
+            <h3>Hitung bendanya</h3>
+            <p>Soal berhitung yang naik level pelan-pelan.</p>
+          </div>
         </div>
-
-        <ol class="steps">
-          <li class="step">
-            <span class="step-glyph" aria-hidden="true">Bb</span>
-            <h3>Kenali</h3>
-            <p>Lihat bentuk hurufnya dan ketuk <em>Dengar bunyi</em> untuk mendengar cara mengucapkannya.</p>
-          </li>
-          <li class="step">
-            <span class="step-glyph step-glyph-dotted" aria-hidden="true">B</span>
-            <h3>Tebalkan huruf besar</h3>
-            <p>Jari mengikuti titik-titik, mulai dari angka 1, searah panah. Satu garis demi satu garis.</p>
-          </li>
-          <li class="step">
-            <span class="step-glyph step-glyph-dotted" aria-hidden="true">b</span>
-            <h3>Lalu huruf kecilnya</h3>
-            <p>Setelah huruf besar rapi, giliran huruf kecil. Hasilnya tersimpan di profil si kecil.</p>
-          </li>
-        </ol>
-
-        <div class="feedback-strip">
-          <p class="feedback-intro">Kalau garisnya belum pas, Arunika menjelaskan kenapa, bukan cuma bilang salah:</p>
-          <ul class="feedback-bubbles">
-            <li>Garisnya keluar dari jalur huruf B.</li>
-            <li>Garisnya belum sampai ujung.</li>
-            <li>Arah garisnya terbalik.</li>
-            <li class="is-good">Rapi sekali! Huruf B sudah jadi.</li>
-          </ul>
-        </div>
-
-        <div class="alphabet" aria-label="Huruf A sampai Z">
-          <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span>
-          <span>H</span><span>I</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span>
-          <span>O</span><span>P</span><span>Q</span><span>R</span><span>S</span><span>T</span><span>U</span>
-          <span>V</span><span>W</span><span>X</span><span>Y</span><span>Z</span>
-        </div>
-        <p class="alphabet-note">Mulai dari huruf yang gratis, lalu buka semua huruf kapan saja di aplikasi.</p>
       </div>
     </section>
 
-    <!-- ANGKA -->
-    <section class="section belajar-section angka-section" id="angka">
-      <div class="container angka-grid">
-        <div class="angka-copy">
-          <h2>Belajar Angka</h2>
-          <p class="lede">Kenal angka dan berhitung, yuk! Tiga cara bermain yang naik pelan-pelan sesuai kemampuan anak.</p>
-
-          <dl class="angka-modes">
-            <div>
-              <dt>Kenal Angka</dt>
-              <dd>Ketuk angka untuk mendengar bunyinya, lalu tebalkan bentuknya. Tidak dinilai, jadi anak bebas mencoba.</dd>
-            </div>
-            <div>
-              <dt>Hitung Benda</dt>
-              <dd>Hitung gambarnya, lalu pilih atau ketik jawabannya. Setiap level yang selesai membuka level berikutnya.</dd>
-            </div>
-            <div>
-              <dt>Laporan untuk orang tua</dt>
-              <dd>Lihat level, bintang, hari bermain, dan jumlah mana yang sudah lancar atau masih perlu latihan, lengkap dengan ide latihan di rumah.</dd>
-            </div>
-          </dl>
-        </div>
+    <!-- ANGKA: the counting question, nothing else -->
+    <section class="h-section h-section-tint" id="angka">
+      <div class="container">
+        <h2 class="h-title">Ada berapa?</h2>
+        <p class="h-sub">Hitung gambarnya, lalu pilih jawabannya. Orang tua bisa melihat kemajuannya di laporan.</p>
 
         <div class="count-card" id="count-card">
           <p class="count-question" id="count-question">Ada berapa ikan?</p>
           <div class="count-tray" id="count-tray" aria-hidden="true"></div>
           <div class="count-options" id="count-options" role="group" aria-label="Pilih jawaban"></div>
           <p class="count-feedback" id="count-feedback" aria-live="polite"></p>
-          <button type="button" class="chip-btn chip-btn-primary" id="count-next" hidden>Soal berikutnya</button>
+          <button type="button" class="text-btn text-btn-strong" id="count-next" hidden>Soal berikutnya</button>
         </div>
       </div>
     </section>
 
-    <!-- ALSO IN THE APP -->
-    <section class="section">
-      <div class="container app-preview-grid">
-        <div class="app-preview-copy">
-          <h2>Juga di aplikasi yang sama</h2>
-          <p class="lede">
-            Selesai belajar, si kecil bisa memindai Flashcard AR dan melihat hewan 3D muncul
-            di depannya, atau mendengarkan dongeng sebelum tidur.
-          </p>
-          <ul class="checklist">
-            <li>Flashcard AR: objek 3D interaktif lewat kamera</li>
-            <li>Dongeng: cerita seru penuh pesan baik</li>
-          </ul>
-          <a href="#catalog" class="btn btn-ghost">Lihat koleksi</a>
+    <!-- ALSO IN THE APP: one orange band -->
+    <section class="h-band">
+      <div class="container h-band-inner">
+        <div class="h-band-copy">
+          <h2>Juga ada Flashcard AR dan Dongeng.</h2>
+          <p>Hewan 3D yang muncul lewat kamera, dan cerita sebelum tidur. Semua di aplikasi yang sama.</p>
+          <a href="#catalog" class="btn btn-light">Lihat koleksi</a>
         </div>
-        <div class="app-preview-visual">
-          <div class="flashcard-stack">
-            <div class="flashcard flashcard-back">
-              <img src="assets/back.png" alt="Bagian belakang Flashcard AR Arunika" width="1023" height="1537" loading="lazy" />
-            </div>
-            <div class="flashcard flashcard-front">
-              <img src="assets/flashcard-preview.png" alt="Contoh Flashcard AR Arunika" width="1023" height="1537" loading="lazy" />
-            </div>
-          </div>
-          <div class="phone-frame">
-            <img src="assets/phone-release.png" alt="Aplikasi Arunika menampilkan koleksi kartu" width="837" height="1880" loading="lazy" />
-          </div>
+        <div class="h-band-visual">
+          <img src="assets/phone-release.png" alt="Aplikasi Arunika menampilkan koleksi kartu" width="837" height="1880" loading="lazy" />
         </div>
       </div>
     </section>
 
     <!-- CATALOG: every AR card and fairy tale, live from the API -->
-    <section class="section" id="catalog">
+    <section class="h-section" id="catalog">
       <div class="container">
-        <div class="section-heading">
-          <h2>Koleksi Arunika</h2>
-          <p class="lede">Semua Flashcard AR dan dongeng yang bisa kamu miliki di aplikasi Arunika.</p>
-        </div>
+        <h2 class="h-title">Koleksi</h2>
 
         <div class="catalog-cluster" id="catalog-ar" hidden>
           <div class="catalog-cluster-head">
-            <h3>✨ Flashcard AR</h3>
+            <h3>Flashcard AR</h3>
             <span class="catalog-count"></span>
           </div>
           <div class="product-carousel">
@@ -210,7 +132,7 @@
 
         <div class="catalog-cluster" id="catalog-dongeng" hidden>
           <div class="catalog-cluster-head">
-            <h3>🌙 Dongeng</h3>
+            <h3>Dongeng</h3>
             <span class="catalog-count"></span>
           </div>
           <div class="product-carousel">
@@ -221,18 +143,16 @@
 
         <div id="catalog-loading" class="product-status">Memuat koleksi…</div>
         <div id="catalog-fallback" class="product-status" hidden>
-          Koleksi tersedia di aplikasi — buka aplikasi untuk melihat semua kartu dan dongeng.
+          Koleksi lengkap ada di aplikasi Arunika.
         </div>
       </div>
     </section>
 
     <!-- CTA -->
-    <section class="section final-cta" id="cta">
+    <section class="h-section h-cta" id="cta">
       <div class="container">
-        <p class="cta-letters" aria-hidden="true"><span>A</span><span>b</span><span>3</span></p>
-        <h2>Siap mulai belajar huruf dan angka?</h2>
-        <p class="lede">Unduh Arunika, tambahkan profil si kecil, dan mulai dari huruf A.</p>
-
+        <h2 class="h-display h-display-sm">Mulai dari huruf A.</h2>
+        <p class="h-sub">Unduh Arunika dan tambahkan profil si kecil.</p>
         <div class="store-badges">
           <a href="https://play.google.com/store/apps/details?id=com.arunika">
             <img src="assets/playstore.png" alt="Segera di Play Store" height="48" />
@@ -249,10 +169,10 @@
         <a href="terms.html">Syarat &amp; Ketentuan</a>
         <a href="account-deletion.html">Hapus Akun &amp; Data</a>
       </div>
-      © 2026 Arunika — Belajar dengan Cerita &amp; Teknologi
+      © 2026 Arunika
     </div>
   </footer>
 
-  <script src="script.js?v=20261210"></script>
+  <script src="script.js?v=20261210b"></script>
 </body>
 </html>
