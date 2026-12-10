@@ -3,93 +3,125 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arunika — Flashcard AR &amp; Dongeng</title>
-  <meta name="description" content="Belajar jadi hidup dengan Digital Flashcard AR dari Arunika. Lihat dunia 3D muncul, dan nikmati dongeng gratis di aplikasi." />
+  <title>Arunika — Belajar Huruf &amp; Angka, Flashcard AR &amp; Dongeng</title>
+  <meta name="description" content="Si kecil belajar huruf A sampai Z dan angka lewat jari sendiri: dengar bunyinya, tebalkan garisnya, hitung bendanya. Plus Flashcard AR dan dongeng di aplikasi Arunika." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
-  <meta name="theme-color" content="#C2541F" />
-  <link rel="stylesheet" href="styles.css?v=20261126" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="stylesheet" href="styles.css?v=20261210b" />
 </head>
-<body>
+<body class="home">
 
   <header class="site-header">
     <div class="container header-inner">
-      <div class="logo">arunika</div>
-      <a href="#cta" class="btn btn-primary">Dapatkan Aplikasi</a>
+      <a href="#" class="logo">arunika</a>
+      <a href="#cta" class="btn btn-primary btn-sm">Unduh</a>
     </div>
   </header>
 
   <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow">Digital Flashcard AR untuk si kecil</span>
-          <h1>Belajar Jadi <span class="accent">Hidup</span><br />dengan Digital Flashcard AR</h1>
-          <p class="lede">
-            Lihat dunia 3D muncul langsung di depan anak.
-            Belajar jadi menyenangkan, interaktif, dan penuh cerita.
-          </p>
-          <div class="hero-actions">
-            <a href="#cta" class="btn btn-primary btn-lg">Mulai Sekarang</a>
-            <a href="#catalog" class="btn btn-ghost btn-lg">Lihat Koleksi</a>
-          </div>
-        </div>
+    <!-- HERO: one line, one button, and the tracing pad to try -->
+    <section class="h-hero">
+      <div class="container">
+        <p class="h-kicker">Baru di Arunika</p>
+        <h1 class="h-display">Huruf dan angka,<br />di ujung jari.</h1>
+        <p class="h-sub">Si kecil belajar menulis dengan menebalkan huruf, langsung di layar.</p>
+        <a href="#cta" class="btn btn-primary btn-lg">Coba gratis</a>
 
-        <div class="hero-visual">
-          <div class="flashcard-stack">
-            <div class="flashcard flashcard-back">
-              <img src="assets/back.png" alt="Bagian belakang Flashcard AR Arunika" />
+        <figure class="trace-pad" id="trace-pad">
+          <div class="trace-paper">
+            <svg id="trace-svg" viewBox="0 0 300 300" role="img"
+                 aria-labelledby="trace-title trace-feedback">
+              <g id="trace-guide"></g>
+              <g id="trace-done"></g>
+              <path id="trace-ink" d="" />
+              <g id="trace-marks"></g>
+            </svg>
+          </div>
+          <figcaption>
+            <p class="trace-title" id="trace-title">Tebalkan huruf A</p>
+            <p class="trace-feedback" id="trace-feedback" aria-live="polite">Mulai dari titik nomor 1.</p>
+            <div class="trace-actions">
+              <button type="button" class="text-btn" id="trace-example">Lihat contoh</button>
+              <button type="button" class="text-btn" id="trace-reset">Ulangi</button>
+              <button type="button" class="text-btn" id="trace-listen" hidden>Dengar bunyi</button>
+              <button type="button" class="text-btn text-btn-strong" id="trace-next">Huruf berikutnya</button>
             </div>
-            <div class="flashcard flashcard-front">
-              <img src="assets/flashcard-preview.png" alt="Contoh Flashcard AR Arunika" />
-            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- HOW: three words, three glyphs -->
+    <section class="h-section">
+      <div class="container">
+        <h2 class="h-title">Dengar. Tebalkan. Hitung.</h2>
+        <div class="h-trio">
+          <div class="h-trio-item">
+            <span class="h-glyph" aria-hidden="true">Aa</span>
+            <h3>Dengar bunyinya</h3>
+            <p>Huruf A sampai Z, masing-masing dengan suaranya.</p>
+          </div>
+          <div class="h-trio-item">
+            <span class="h-glyph h-glyph-outline" aria-hidden="true">B</span>
+            <h3>Tebalkan garisnya</h3>
+            <p>Ikuti angka dan panah. Kalau keluar jalur, Arunika memberi tahu dengan lembut.</p>
+          </div>
+          <div class="h-trio-item">
+            <span class="h-glyph" aria-hidden="true">3</span>
+            <h3>Hitung bendanya</h3>
+            <p>Soal berhitung yang naik level pelan-pelan.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- APP PREVIEW -->
-    <section class="section">
-      <div class="container app-preview-grid">
-        <div class="app-preview-copy">
-          <h2>Satu Aplikasi untuk<br /><span class="accent">Scan &amp; Dongeng</span></h2>
-          <p class="lede">
-            Gunakan aplikasi Arunika untuk
-            melihat objek AR dan memutar dongeng kapan saja.
-          </p>
-          <ul class="checklist">
-            <li>Objek AR 3D interaktif</li>
-            <li>Koleksi dongeng</li>
-          </ul>
+    <!-- ANGKA: the counting question, nothing else -->
+    <section class="h-section h-section-tint" id="angka">
+      <div class="container">
+        <h2 class="h-title">Ada berapa?</h2>
+        <p class="h-sub">Hitung gambarnya, lalu pilih jawabannya. Orang tua bisa melihat kemajuannya di laporan.</p>
+
+        <div class="count-card" id="count-card">
+          <p class="count-question" id="count-question">Ada berapa ikan?</p>
+          <div class="count-tray" id="count-tray" aria-hidden="true"></div>
+          <div class="count-options" id="count-options" role="group" aria-label="Pilih jawaban"></div>
+          <p class="count-feedback" id="count-feedback" aria-live="polite"></p>
+          <button type="button" class="text-btn text-btn-strong" id="count-next" hidden>Soal berikutnya</button>
         </div>
-        <div class="app-preview-visual">
-          <div class="phone-frame phone-frame-lg">
-            <img src="assets/phone-release.png" alt="Aplikasi Arunika menampilkan koleksi kartu" />
-          </div>
+      </div>
+    </section>
+
+    <!-- ALSO IN THE APP: one orange band -->
+    <section class="h-band">
+      <div class="container h-band-inner">
+        <div class="h-band-copy">
+          <h2>Juga ada Flashcard AR dan Dongeng.</h2>
+          <p>Hewan 3D yang muncul lewat kamera, dan cerita sebelum tidur. Semua di aplikasi yang sama.</p>
+          <a href="#catalog" class="btn btn-light">Lihat koleksi</a>
+        </div>
+        <div class="h-band-visual">
+          <img src="assets/phone-release.png" alt="Aplikasi Arunika menampilkan koleksi kartu" width="837" height="1880" loading="lazy" />
         </div>
       </div>
     </section>
 
     <!-- CATALOG: every AR card and fairy tale, live from the API -->
-    <section class="section" id="catalog">
+    <section class="h-section" id="catalog">
       <div class="container">
-        <div class="section-heading">
-          <h2>Koleksi <span class="accent">Arunika</span></h2>
-          <p class="lede">Semua Flashcard AR dan dongeng yang bisa kamu miliki di aplikasi Arunika.</p>
-        </div>
+        <h2 class="h-title">Koleksi</h2>
 
         <div class="catalog-cluster" id="catalog-ar" hidden>
           <div class="catalog-cluster-head">
-            <h3>✨ Flashcard AR</h3>
+            <h3>Flashcard AR</h3>
             <span class="catalog-count"></span>
           </div>
           <div class="product-carousel">
@@ -100,7 +132,7 @@
 
         <div class="catalog-cluster" id="catalog-dongeng" hidden>
           <div class="catalog-cluster-head">
-            <h3>🌙 Dongeng</h3>
+            <h3>Dongeng</h3>
             <span class="catalog-count"></span>
           </div>
           <div class="product-carousel">
@@ -111,23 +143,21 @@
 
         <div id="catalog-loading" class="product-status">Memuat koleksi…</div>
         <div id="catalog-fallback" class="product-status" hidden>
-          Koleksi tersedia di aplikasi — buka aplikasi untuk melihat semua kartu dan dongeng.
+          Koleksi lengkap ada di aplikasi Arunika.
         </div>
       </div>
     </section>
 
     <!-- CTA -->
-    <section class="section final-cta" id="cta">
+    <section class="h-section h-cta" id="cta">
       <div class="container">
-        <h2>Siap Mulai Petualangan Belajar?</h2>
-        <p class="lede">Dapatkan Aplikasi Arunika</p>
-
+        <h2 class="h-display h-display-sm">Mulai dari huruf A.</h2>
+        <p class="h-sub">Unduh Arunika dan tambahkan profil si kecil.</p>
         <div class="store-badges">
           <a href="https://play.google.com/store/apps/details?id=com.arunika">
             <img src="assets/playstore.png" alt="Segera di Play Store" height="48" />
           </a>
         </div>
-
       </div>
     </section>
   </main>
@@ -139,10 +169,10 @@
         <a href="terms.html">Syarat &amp; Ketentuan</a>
         <a href="account-deletion.html">Hapus Akun &amp; Data</a>
       </div>
-      © 2026 Arunika — Belajar dengan Cerita &amp; Teknologi
+      © 2026 Arunika
     </div>
   </footer>
 
-  <script src="script.js?v=20261126"></script>
+  <script src="script.js?v=20261210b"></script>
 </body>
 </html>

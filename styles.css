@@ -13,6 +13,13 @@
   --shadow-lift: 0 20px 60px rgba(0, 0, 0, 0.08);
   --radius-lg: 28px;
   --radius-md: 20px;
+  /* Belajar: a school exercise book (buku tulis) — blue rules, red margin */
+  --rust: #C2541F;
+  --paper: #FFFFFF;
+  --rule-blue: #C9DAF4;
+  --margin-red: #EE8A7E;
+  --guide: #E8E1D6;
+  --font-letter: 'Andika', 'Poppins', sans-serif;
 }
 
 * {
@@ -768,4 +775,472 @@ img {
   .product-card {
     flex-basis: 82%;
   }
+}
+
+/* =====================================================================
+   Home page (body.home): Belajar Huruf & Angka, Dec 2026.
+   One idea per screen, centered, lots of air. Legal pages are untouched.
+   ===================================================================== */
+
+body.home {
+  --ink: #1D1D1F;
+  --ink-soft: #6E6E73;
+  --tint: #FBF7F1;
+  background: #FFFFFF;
+  color: var(--ink);
+}
+
+.home a:focus-visible,
+.home button:focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: 3px;
+}
+
+/* Header: logo and one button, hairline only once scrolled */
+.home .site-header {
+  background: rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.home .header-inner {
+  padding: 12px 24px;
+}
+
+.home .logo {
+  text-decoration: none;
+  font-size: 21px;
+}
+
+.home .btn-primary {
+  box-shadow: none;
+}
+
+.btn-sm {
+  padding: 7px 18px;
+  font-size: 14px;
+}
+
+.btn-light {
+  background: #FFFFFF;
+  color: var(--ink);
+}
+
+.btn-light:hover {
+  transform: translateY(-2px);
+}
+
+.text-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 6px 2px;
+  font: 500 15px 'Poppins', sans-serif;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.text-btn:hover {
+  color: var(--ink);
+}
+
+.text-btn-strong {
+  color: var(--rust);
+  font-weight: 600;
+}
+
+.text-btn-strong:hover {
+  color: #A9451A;
+}
+
+/* Type */
+.h-kicker {
+  margin: 0 0 14px;
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--rust);
+}
+
+.h-display {
+  margin: 0 auto;
+  font-size: clamp(38px, 7.4vw, 92px);
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.h-display-sm {
+  font-size: clamp(36px, 5.4vw, 64px);
+}
+
+.h-title {
+  margin: 0 auto;
+  font-size: clamp(34px, 4.6vw, 56px);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.h-sub {
+  margin: 20px auto 32px;
+  max-width: 38ch;
+  font-size: clamp(18px, 1.8vw, 22px);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* Sections */
+.h-hero,
+.h-section {
+  text-align: center;
+}
+
+.h-hero {
+  padding: 96px 0 120px;
+}
+
+.h-section {
+  padding: 140px 0;
+}
+
+.h-section-tint {
+  background: var(--tint);
+}
+
+/* Tracing pad: paper only, no card chrome */
+.trace-pad {
+  margin: 80px auto 0;
+  max-width: 460px;
+}
+
+.trace-paper {
+  border-radius: 28px;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, transparent 44px, var(--margin-red) 44px, var(--margin-red) 46px, transparent 46px),
+    repeating-linear-gradient(180deg, transparent 0 35px, var(--rule-blue) 35px 36px),
+    #FFFFFF;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 30px 80px -20px rgba(194, 84, 31, 0.25);
+}
+
+#trace-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.trace-guide-stroke {
+  fill: none;
+  stroke: var(--guide);
+  stroke-width: 30;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trace-guide-stroke.is-current {
+  stroke: #F8E2C4;
+}
+
+.trace-guide-dots {
+  fill: none;
+  stroke: #B9AE9E;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 10;
+}
+
+.trace-done-stroke,
+#trace-ink {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 22;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trace-done-stroke {
+  stroke: var(--rust);
+}
+
+.trace-num circle {
+  fill: #FFFFFF;
+  stroke: var(--rust);
+  stroke-width: 2.5;
+}
+
+.trace-num text {
+  font: 700 13px var(--font-letter);
+  fill: var(--rust);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.trace-num.is-done circle { fill: var(--rust); }
+.trace-num.is-done text { fill: #FFFFFF; }
+
+.trace-arrow {
+  fill: var(--rust);
+  opacity: 0.75;
+}
+
+.trace-pad figcaption {
+  margin-top: 24px;
+}
+
+.trace-title {
+  margin: 0;
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.trace-feedback {
+  min-height: 48px;
+  margin: 4px auto 8px;
+  max-width: 36ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.trace-feedback.is-warn { color: #9A3412; }
+.trace-feedback.is-good { color: #2E7D32; font-weight: 600; }
+
+.trace-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+
+/* Three steps: a big glyph, a short line */
+.h-trio {
+  margin-top: 88px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 56px;
+}
+
+.h-glyph {
+  display: block;
+  font: 700 120px/1 var(--font-letter);
+  color: var(--orange);
+  margin-bottom: 28px;
+}
+
+.h-glyph-outline {
+  color: transparent;
+  -webkit-text-stroke: 2.5px var(--rust);
+}
+
+.h-trio-item h3 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.h-trio-item p {
+  margin: 0 auto;
+  max-width: 28ch;
+  color: var(--ink-soft);
+}
+
+/* Counting */
+.count-card {
+  margin: 0 auto;
+  max-width: 460px;
+  background: #FFFFFF;
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 30px 80px -30px rgba(0, 0, 0, 0.15);
+}
+
+.count-question {
+  margin: 0 0 18px;
+  font-weight: 600;
+  font-size: 19px;
+}
+
+.count-tray {
+  position: relative;
+  height: 220px;
+}
+
+.count-item {
+  position: absolute;
+  font-size: 44px;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+}
+
+.count-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.count-option {
+  appearance: none;
+  border: 0;
+  background: var(--tint);
+  border-radius: 18px;
+  padding: 12px 0;
+  font: 700 36px/1.1 var(--font-letter);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.count-option:hover:not(:disabled) { background: #F5EADB; }
+.count-option.is-right { background: #E3F4E4; color: #2E7D32; }
+.count-option.is-wrong { background: #FDECE7; color: #9A3412; }
+.count-option:disabled { cursor: default; }
+
+.count-feedback {
+  min-height: 24px;
+  margin: 16px 0 6px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.count-feedback.is-good { color: #2E7D32; font-weight: 600; }
+.count-feedback.is-warn { color: #9A3412; }
+
+/* Orange band for the rest of the app */
+.h-band {
+  background: var(--orange);
+  color: #FFFFFF;
+  overflow: hidden;
+}
+
+.h-band-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding-top: 110px;
+}
+
+.h-band-copy {
+  padding-bottom: 110px;
+}
+
+.h-band-copy h2 {
+  margin: 0 0 18px;
+  font-size: clamp(34px, 4.4vw, 54px);
+  line-height: 1.06;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.h-band-copy p {
+  margin: 0 0 32px;
+  max-width: 34ch;
+  font-size: 19px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Phone rises out of the bottom edge of the band. */
+.h-band-visual {
+  align-self: end;
+  display: flex;
+  justify-content: center;
+}
+
+.h-band-visual img {
+  width: 300px;
+  height: auto;
+  border-radius: 40px 40px 0 0;
+  border: 8px solid #1D1D1F;
+  border-bottom: 0;
+  margin-bottom: -120px;
+}
+
+/* Catalog in the quieter style */
+.home #catalog .h-title {
+  margin-bottom: 64px;
+}
+
+.home .catalog-cluster-head {
+  border-bottom: 0;
+  text-align: left;
+}
+
+.home .product-card {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+.home .product-card:hover {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 20px 50px -20px rgba(0, 0, 0, 0.2);
+}
+
+.home .product-body {
+  text-align: left;
+}
+
+.home .product-status {
+  box-shadow: none;
+  background: var(--tint);
+}
+
+.home .product-buy {
+  box-shadow: none;
+}
+
+.h-cta {
+  background: var(--tint);
+}
+
+.home .site-footer {
+  background: var(--tint);
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  color: var(--ink-soft);
+}
+
+#angka,
+#catalog,
+#cta {
+  scroll-margin-top: 56px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .count-option { transition: none; }
+}
+
+@media (max-width: 860px) {
+  .h-hero { padding: 64px 0 88px; }
+  .h-section { padding: 96px 0; }
+  .trace-pad { margin-top: 56px; }
+  .h-trio { grid-template-columns: 1fr; gap: 64px; margin-top: 64px; }
+  .h-glyph { font-size: 96px; margin-bottom: 18px; }
+
+  .h-band-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-top: 88px;
+    gap: 0;
+  }
+
+  .h-band-copy { padding-bottom: 56px; }
+  .h-band-copy p { margin-left: auto; margin-right: auto; }
+  .h-band-visual img { width: 240px; margin-bottom: -160px; }
+  .h-band { max-height: none; }
+}
+
+@media (max-width: 480px) {
+  .count-card { padding: 22px 18px; }
+  .count-tray { height: 190px; }
+  .count-item { font-size: 38px; }
+}
+
+/* .catalog-cluster sets display:flex, which would otherwise override [hidden]
+   and leave empty headings when the API is unreachable. */
+.catalog-cluster[hidden] {
+  display: none;
 }
