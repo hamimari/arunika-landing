@@ -13,6 +13,13 @@
   --shadow-lift: 0 20px 60px rgba(0, 0, 0, 0.08);
   --radius-lg: 28px;
   --radius-md: 20px;
+  /* Belajar: a school exercise book (buku tulis) — blue rules, red margin */
+  --rust: #C2541F;
+  --paper: #FFFFFF;
+  --rule-blue: #C9DAF4;
+  --margin-red: #EE8A7E;
+  --guide: #E8E1D6;
+  --font-letter: 'Andika', 'Poppins', sans-serif;
 }
 
 * {
@@ -768,4 +775,565 @@ img {
   .product-card {
     flex-basis: 82%;
   }
+}
+
+/* =====================================================================
+   Belajar Huruf & Angka redesign (Dec 2026)
+   ===================================================================== */
+
+.logo {
+  text-decoration: none;
+}
+
+.header-inner {
+  gap: 24px;
+}
+
+.header-nav {
+  display: flex;
+  gap: 28px;
+  margin-left: auto;
+}
+
+.header-nav a {
+  color: var(--text-dark);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.header-nav a:hover {
+  color: var(--rust);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: 3px;
+}
+
+/* Headings use Andika, a typeface drawn for children learning to read:
+   single-storey a and g, distinct I/l/1 — the same shapes the app teaches. */
+.hero h1,
+.belajar-section h2,
+.app-preview-copy h2,
+.section-heading h2,
+.final-cta h2 {
+  font-family: var(--font-letter);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Hero with tracing pad ---------- */
+.hero-belajar .hero-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.new-tag {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--rust);
+  background: var(--orange-soft);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.hero-belajar h1 {
+  font-size: 54px;
+  line-height: 1.08;
+  margin-bottom: 20px;
+}
+
+.hero-belajar .lede {
+  max-width: 500px;
+}
+
+.trace-pad {
+  margin: 0;
+  width: 100%;
+  max-width: 440px;
+  background: var(--paper);
+  border-radius: 24px;
+  box-shadow: 0 2px 0 var(--border-soft), 0 24px 60px rgba(194, 84, 31, 0.12);
+  padding: 20px 20px 18px;
+}
+
+.trace-pad-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.trace-title {
+  margin: 0;
+  font-family: var(--font-letter);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.trace-hint {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Exercise-book paper: blue rules every 30px and a red margin line. */
+.trace-paper {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, transparent 38px, var(--margin-red) 38px, var(--margin-red) 40px, transparent 40px),
+    repeating-linear-gradient(180deg, transparent 0 29px, var(--rule-blue) 29px 30px),
+    #FDFDFB;
+}
+
+#trace-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.trace-guide-stroke {
+  fill: none;
+  stroke: var(--guide);
+  stroke-width: 30;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trace-guide-dots {
+  fill: none;
+  stroke: #B9AE9E;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 10;
+}
+
+.trace-guide-stroke.is-current {
+  stroke: #F8E2C4;
+}
+
+.trace-done-stroke,
+#trace-ink {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 22;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trace-done-stroke {
+  stroke: var(--rust);
+}
+
+.trace-num circle {
+  fill: var(--paper);
+  stroke: var(--rust);
+  stroke-width: 2.5;
+}
+
+.trace-num text {
+  font: 700 13px var(--font-letter);
+  fill: var(--rust);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.trace-num.is-done circle {
+  fill: var(--rust);
+}
+
+.trace-num.is-done text {
+  fill: #fff;
+}
+
+.trace-arrow {
+  fill: var(--rust);
+  opacity: 0.75;
+}
+
+.trace-feedback {
+  min-height: 48px;
+  margin: 14px 2px 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-dark);
+}
+
+.trace-feedback.is-warn {
+  color: #9A3412;
+}
+
+.trace-feedback.is-good {
+  color: #2E7D32;
+  font-weight: 600;
+}
+
+.trace-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip-btn {
+  appearance: none;
+  font: 600 14px 'Poppins', sans-serif;
+  color: var(--text-dark);
+  background: var(--bg-alt);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.chip-btn:hover {
+  border-color: var(--orange);
+}
+
+.chip-btn-primary {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: #fff;
+}
+
+.chip-btn-primary:hover {
+  background: #A9451A;
+  border-color: #A9451A;
+}
+
+/* ---------- Belajar sections ---------- */
+.belajar-head {
+  max-width: 640px;
+  margin-bottom: 40px;
+}
+
+.belajar-section h2 {
+  font-size: 42px;
+  line-height: 1.1;
+  margin: 0 0 12px;
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  counter-reset: step;
+}
+
+.step {
+  counter-increment: step;
+  position: relative;
+  padding-top: 8px;
+}
+
+.step-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 132px;
+  margin-bottom: 18px;
+  border-radius: 18px;
+  font: 700 92px/1 var(--font-letter);
+  color: var(--text-dark);
+  background:
+    repeating-linear-gradient(180deg, transparent 0 32px, var(--rule-blue) 32px 33px),
+    var(--paper);
+  box-shadow: 0 0 0 1.5px var(--border-soft);
+}
+
+/* Outline-only glyph reads as a letter waiting to be traced. */
+.step-glyph-dotted {
+  color: transparent;
+  -webkit-text-stroke: 2px #B9AE9E;
+}
+
+.step h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.step h3::before {
+  content: counter(step) ". ";
+  color: var(--rust);
+}
+
+.step p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.feedback-strip {
+  margin-top: 56px;
+  padding: 28px 32px;
+  border-radius: 24px;
+  background: var(--orange-soft);
+}
+
+.feedback-intro {
+  margin: 0 0 16px;
+  font-weight: 600;
+}
+
+.feedback-bubbles {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.feedback-bubbles li {
+  background: var(--paper);
+  color: #9A3412;
+  padding: 10px 16px;
+  border-radius: 16px 16px 16px 4px;
+  font-size: 15px;
+}
+
+.feedback-bubbles li.is-good {
+  color: #2E7D32;
+  font-weight: 600;
+}
+
+.alphabet {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 8px;
+}
+
+.alphabet span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 0 0 1.5px var(--border-soft);
+  font: 700 26px/1 var(--font-letter);
+  color: var(--text-dark);
+}
+
+.alphabet-note {
+  margin: 14px 0 0;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+/* ---------- Angka ---------- */
+.angka-section {
+  background: linear-gradient(180deg, transparent, var(--orange-soft) 18%, var(--orange-soft) 82%, transparent);
+}
+
+.angka-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.angka-modes {
+  margin: 28px 0 0;
+  display: grid;
+  gap: 20px;
+}
+
+.angka-modes div {
+  padding-left: 18px;
+  border-left: 3px solid var(--orange);
+}
+
+.angka-modes dt {
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.angka-modes dd {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+}
+
+.count-card {
+  background: var(--paper);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 24px 60px rgba(194, 84, 31, 0.12);
+}
+
+.count-question {
+  margin: 0 0 14px;
+  font: 700 26px/1.2 var(--font-letter);
+}
+
+.count-tray {
+  position: relative;
+  height: 220px;
+  border-radius: 16px;
+  background: #FFF8EC;
+  box-shadow: inset 0 0 0 1.5px var(--border-soft);
+  overflow: hidden;
+}
+
+.count-item {
+  position: absolute;
+  font-size: 40px;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+}
+
+.count-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.count-option {
+  appearance: none;
+  border: 2px solid var(--border-soft);
+  background: var(--paper);
+  border-radius: 16px;
+  padding: 10px 0;
+  font: 700 34px/1.1 var(--font-letter);
+  color: var(--text-dark);
+  cursor: pointer;
+}
+
+.count-option:hover:not(:disabled) {
+  border-color: var(--orange);
+}
+
+.count-option.is-right {
+  background: #E8F5E9;
+  border-color: #4CAF50;
+  color: #2E7D32;
+}
+
+.count-option.is-wrong {
+  background: #FFF1EC;
+  border-color: var(--margin-red);
+  color: #9A3412;
+}
+
+.count-option:disabled {
+  cursor: default;
+}
+
+.count-feedback {
+  min-height: 24px;
+  margin: 14px 0 10px;
+  font-size: 15px;
+}
+
+.count-feedback.is-good {
+  color: #2E7D32;
+  font-weight: 600;
+}
+
+.count-feedback.is-warn {
+  color: #9A3412;
+}
+
+/* ---------- Also in the app ---------- */
+.app-preview-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+
+.app-preview-visual .flashcard-stack {
+  width: 170px;
+}
+
+.app-preview-visual .flashcard {
+  width: 170px;
+  padding: 12px;
+}
+
+.app-preview-copy .btn {
+  margin-top: 12px;
+}
+
+/* ---------- Final CTA ---------- */
+.cta-letters {
+  margin: 0 0 8px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  font: 700 64px/1 var(--font-letter);
+}
+
+.cta-letters span:nth-child(1) { color: var(--orange); transform: rotate(-8deg); }
+.cta-letters span:nth-child(2) { color: var(--rust); transform: translateY(6px); }
+.cta-letters span:nth-child(3) { color: #5B8FDE; transform: rotate(7deg); }
+
+.cta-letters span {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .phone-frame { animation: none; }
+  .flashcard { transition: none; }
+}
+
+@media (max-width: 860px) {
+  .header-nav { display: none; }
+
+  .hero-belajar .hero-grid,
+  .angka-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-belajar .hero-copy { text-align: left; }
+  .hero-belajar .hero-actions { justify-content: flex-start; }
+  .hero-belajar .lede { margin-left: 0; }
+  .hero-belajar .hero-visual { justify-content: center; }
+
+  .steps { grid-template-columns: 1fr; gap: 28px; }
+  .alphabet { grid-template-columns: repeat(7, 1fr); }
+  .app-preview-copy { text-align: left; }
+  .app-preview-visual { gap: 24px; }
+}
+
+@media (max-width: 480px) {
+  .hero-belajar h1 { font-size: 38px; }
+  .belajar-section h2 { font-size: 32px; }
+  .header-inner > .btn { padding: 10px 16px; font-size: 14px; }
+  .trace-pad { padding: 16px 14px 14px; }
+  .feedback-strip { padding: 22px 20px; }
+  .app-preview-visual .phone-frame { display: none; }
+  .cta-letters { font-size: 48px; }
+}
+
+/* Images carry width/height attributes to reserve space; let CSS size them. */
+.app-preview-visual img {
+  height: auto;
+}
+
+#huruf,
+#angka,
+#catalog,
+#cta {
+  scroll-margin-top: 80px;
+}
+
+.trace-pad,
+.count-card {
+  text-align: left;
 }
